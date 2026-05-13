@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ООО «БелВторПереработка» — сбор и переработка пластика, бумаги, стекла, металла в Гомеле и области.">
+    <meta name="keywords" content="Белвторпереработка, макулатура Гомель, пластик, стеклобой, вывоз вторсырья">
+    <title>БелВторПереработка — Сделаем Гомель чище</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html, body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Unbounded', sans-serif; }
+        [x-cloak] { display: none !important; }
+
+        /* Apple/Google minimal hover */
+        .hover-card { transition: box-shadow .2s, transform .2s; }
+        .hover-card:hover { box-shadow: 0 6px 24px -8px #10b98111, 0 0 0 1.5px #d1d5db; transform: translateY(-2px) scale(1.016); }
+        .fade-in { animation: fadeIn .3s cubic-bezier(.23,1,.32,1) 1 both; opacity: 0; }
+        @keyframes fadeIn {to { opacity: 1; }}
+
+        /* Hide ugly input highlights on click */
+        button, [role="button"] { outline: none !important; }
+    </style>
+</head>
+<body class="bg-white min-h-screen text-gray-900 selection:bg-green-200 selection:text-green-900" x-data="{ currentTab: 'about' }">
+    <!-- Top Bar -->
+    <div class="bg-white border-b border-gray-100 text-xs lg:text-sm py-2 text-gray-500 tracking-wide flex justify-center gap-6 sm:gap-10">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-recycle text-green-500"></i>
+            Гомель и область
+        </div>
+        <div class="hidden sm:flex gap-2 items-center">
+            <i class="fas fa-clock"></i> Пн-Пт: 09:00-18:00
+        </div>
+        <div class="font-bold text-green-600"><a href="tel:+375296989237">+375 (29) 698-92-37</a></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white shadow-none border-b border-gray-100 py-2">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center">
+            <!-- LOGO -->
+            <div class="flex items-center gap-2 cursor-pointer select-none"
+                 @click="currentTab = 'about'; window.scrollTo({top: 0, behavior: 'smooth'})" tabindex="0" role="button" aria-label="Главная">
+                <div class="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl font-black shadow-lg">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tight text-gray-900">БелВтор</span>
+            </div>
+            <!-- MAIN NAV -->
+            <nav class="flex gap-2 mx-auto sm:mx-0 text-sm font-bold uppercase">
+                <template x-for="tab in [
+                    {id: 'about', label: 'Главная'},
+                    {id: 'services', label: 'Услуги'},
+                    {id: 'partners', label: 'Партнеры'},
+                    {id: 'faq', label: 'FAQ'},
+                    {id: 'contacts', label: 'Контакты'}
+                ]" :key="tab.id">
+                    <button
+                        @click="currentTab = tab.id; window.scrollTo({top:0, behavior:'smooth'})"
+                        :class="currentTab === tab.id
+                            ? 'text-green-600 underline underline-offset-8 decoration-green-500'
+                            : 'text-gray-400 hover:bg-gray-50 hover:text-green-600'"
+                        class="px-4 py-2 rounded-lg transition-all"
+                        type="button"
+                    >
+                        <span x-text="tab.label"></span>
+                    </button>
+                </template>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10">
+        <!-- Главная -->
+        <section x-show="currentTab === 'about'" class="fade-in max-w-3xl mx-auto text-center space-y-8" x-cloak>
+            <h1 class="text-4xl md:text-5xl font-black leading-tight tracking-tight mt-8 mb-4">
+                Сделаем <span class="text-green-600">Гомель</span> чище!
+            </h1>
+            <div class="text-lg text-gray-500 max-w-2xl mx-auto">Официальный оператор по сбору и переработке вторсырья.<br>С 2010 года — легко, экологично, прозрачно.</div>
+            <div class="mt-8 flex justify-center flex-wrap gap-4">
+                <button @click="currentTab = 'services'" class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-2xl text-white text-base font-bold transition">Сдать вторсырье</button>
+                <button @click="currentTab = 'contacts'" class="bg-gray-50 hover:bg-gray-100 px-8 py-4 rounded-2xl text-green-600 font-bold border border-green-100 transition">Контакты</button>
+            </div>
+            <div class="grid md:grid-cols-4 gap-4 mt-14">
+                <div class="bg-white hover-card border border-gray-100 rounded-2xl p-6 flex flex-col items-center">
+                    <i class="fas fa-phone-volume text-green-500 text-2xl mb-2"></i>
+                    <span class="font-bold mt-2">1. Звонок</span>
+                    <span class="text-gray-500 text-sm mt-1">Вы оставляете заявку. Менеджер уточняет объем и вид сырья.</span>
+                </div>
+                <div class="bg-white hover-card border border-gray-100 rounded-2xl p-6 flex flex-col items-center">
+                    <i class="fas fa-truck-fast text-green-500 text-2xl mb-2"></i>
+                    <span class="font-bold mt-2">2. Логистика</span>
+                    <span class="text-gray-500 text-sm mt-1">Приезжаем своим транспортом.<br>Взвешиваем на месте.</span>
+                </div>
+                <div class="bg-white hover-card border border-gray-100 rounded-2xl p-6 flex flex-col items-center">
+                    <i class="fas fa-file-invoice-dollar text-green-500 text-2xl mb-2"></i>
+                    <span class="font-bold mt-2">3. Расчет</span>
+                    <span class="text-gray-500 text-sm mt-1">Оплата на месте или безнал.<br>Дадим документы.</span>
+                </div>
+                <div class="bg-white hover-card border border-gray-100 rounded-2xl p-6 flex flex-col items-center">
+                    <i class="fas fa-leaf text-green-500 text-2xl mb-2"></i>
+                    <span class="font-bold mt-2">4. Экология</span>
+                    <span class="text-gray-500 text-sm mt-1">Всё сырьё идёт на переработку.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section x-show="currentTab === 'services'" class="fade-in" x-cloak>
+            <h2 class="text-3xl md:text-4xl font-black text-center mt-6 mb-10">Что принимаем</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white hover-card p-8 rounded-2xl border border-gray-100 flex flex-col items-center text-center">
+                    <i class="fas fa-scroll text-green-400 text-4xl mb-4"></i>
+                    <div class="font-bold text-lg mb-2">Макулатура</div>
+                    <ul class="text-gray-600 text-sm mb-4">
+                        <li>Картон и гофрокартон</li>
+                        <li>Газеты, журналы, книги</li>
+                        <li>Офисная бумага</li>
+                    </ul>
+                    <div class="font-semibold px-3 py-1 bg-green-50 text-green-700 rounded-lg text-xs">от 0.15 BYN/кг</div>
+                </div>
+                <div class="bg-white hover-card p-8 rounded-2xl border border-gray-100 flex flex-col items-center text-center">
+                    <i class="fas fa-wine-bottle text-blue-400 text-4xl mb-4"></i>
+                    <div class="font-bold text-lg mb-2">Стеклобой</div>
+                    <ul class="text-gray-600 text-sm mb-4">
+                        <li>Стеклянные бутылки, банки</li>
+                        <li>Оконное стекло</li>
+                    </ul>
+                    <div class="font-semibold px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-xs">цена договорная</div>
+                </div>
+                <div class="bg-white hover-card p-8 rounded-2xl border border-gray-100 flex flex-col items-center text-center">
+                    <i class="fas fa-cubes text-orange-400 text-4xl mb-4"></i>
+                    <div class="font-bold text-lg mb-2">Полимеры</div>
+                    <ul class="text-gray-600 text-sm mb-4">
+                        <li>ПЭТ-бутылка (прозр./цветн.)</li>
+                        <li>Пленка ПВД, стрейч</li>
+                        <li>Ящики, канистры ПНД</li>
+                    </ul>
+                    <div class="font-semibold px-3 py-1 bg-orange-50 text-orange-700 rounded-lg text-xs">высокая цена</div>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-2xl mt-12 px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-10 border border-gray-100">
+                <div>
+                    <h3 class="text-xl font-black mb-2">Точный прайс по звонку!</h3>
+                    <p class="text-gray-500 max-w-md">Цены могут меняться от объёмов/качества. Уточняйте детали у наших менеджеров.</p>
+                </div>
+                <a href="tel:+375296989237" class="mt-4 md:mt-0 bg-green-600 hover:bg-green-700 px-8 py-4 rounded-2xl text-white font-bold text-sm transition">Позвонить</a>
+            </div>
+        </section>
+
+        <!-- Партнеры -->
+        <section x-show="currentTab === 'partners'" class="fade-in" x-cloak>
+            <h2 class="text-3xl font-black text-center mb-10 mt-6">Партнеры — нам доверяют</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <template x-for="p in ['Евроопт', 'Соседи', 'БМЗ', 'ГомельСтекло', 'Спартак', 'Коминтерн', 'Милавица', 'Санта']" :key="p">
+                    <div class="bg-white rounded-2xl border border-gray-100 h-20 flex items-center justify-center text-lg font-black text-gray-300 uppercase opacity-70 hover:opacity-100 hover:grayscale-0 transition grayscale">
+                        <span x-text="p"></span>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section x-show="currentTab === 'faq'" class="fade-in max-w-3xl mx-auto" x-cloak x-data="{ active: 1 }">
+            <h2 class="text-3xl font-black mb-10 text-center mt-8">Вопросы и ответы</h2>
+            <div class="space-y-4">
+                <template x-for="(qa, index) in [
+                    {q: 'Вы сами вывозите вторсырье?', a: 'Да, у нас есть автопарк. Вывоз от 100 кг или по договоренности.'},
+                    {q: 'Как происходит оплата?', a: 'Официально. Наличные (чек) или безнал на расчётный счёт.'},
+                    {q: 'Нужно ли сортиро��ать мусор?', a: 'Желательно! Бумага без масла, пластик сжат, всё сухое.'},
+                    {q: 'Заключаете ли вы долгосрочные договоры?', a: 'Конечно, пакет документов для отчетности.'}
+                ]" :key="index">
+                    <div class="bg-white rounded-2xl border border-gray-200 transition flex flex-col">
+                        <button @click="active === index ? active = null : active = index"
+                            class="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-gray-50 font-bold text-gray-800">
+                            <span x-text="qa.q"></span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"
+                               :class="active === index ? 'rotate-180 text-green-600' : 'text-gray-300'"></i>
+                        </button>
+                        <div x-show="active === index" x-collapse class="p-6 pt-0 text-gray-600 text-base border-t border-gray-50">
+                            <p x-text="qa.a"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section x-show="currentTab === 'contacts'" class="fade-in" x-cloak>
+            <h2 class="text-3xl font-black mb-6 text-center mt-8">Связаться с нами</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow hover:shadow-lg fade-in">
+                        <h3 class="font-black text-xl mb-4 flex items-center gap-2">
+                            <i class="fas fa-address-card text-green-500"></i> Контакты
+                        </h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex gap-3 items-center">
+                                    <i class="fas fa-location-dot text-lg text-gray-400"></i>
+                                    <span class="text-gray-800 font-bold">246042, Гомель, ул. 10 лет Октября, 1-2</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 items-center">
+                                    <i class="fas fa-phone text-lg text-gray-400"></i>
+                                    <span class="font-bold text-gray-800">
+                                         <a href="tel:+375296989237" class="hover:text-green-600">+375 (29) 698-92-37</a>,
+                                         <a href="tel:+375291775228" class="hover:text-green-600">+375 (29) 177-52-28</a>,
+                                         <a href="tel:+375232328707" class="hover:text-green-600">8 (0232) 32-87-07</a>
+                                    </span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 items-center">
+                                    <i class="fas fa-envelope text-lg text-gray-400"></i>
+                                    <span>
+                                        <a href="mailto:belvtorpererabotka@rambler.ru" class="font-bold hover:text-green-600">belvtorpererabotka@rambler.ru</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 text-gray-700 p-8 rounded-2xl text-sm fade-in">
+                        <h3 class="font-black text-lg mb-3 text-green-500">Реквизиты</h3>
+                        <ul class="space-y-2 font-mono">
+                            <li><b>УНП:</b> 491333347</li>
+                            <li><b>Банк:</b> ОАО «Белагропромбанк», БИК BAPBBY2X</li>
+                            <li><b>Счет (IBAN):</b> BY79BAPB30125993100100000000</li>
+                            <li><b>Адрес банка:</b> пр-т Жукова, 3, г. Минск, 220036</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="h-full min-h-[400px] bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 shadow-inner relative">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2432.222765873495!2d30.9844!3d52.441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46d469a5310344b1%3A0x6a05973809054790!2z0YPQuy4gMTAg0LvQtdGCINCe0LrRgtGP0LHRgNGPLCAxLCDQk9C-0LzQtdC70Yw!5e0!3m2!1sru!2sby!4v1700000000000!5m2!1sru!2sby" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen loading="lazy"
+                        class="absolute inset-0 grayscale hover:grayscale-0 transition duration-700">
+                    </iframe>
+                    <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-white shadow-lg md:w-max">
+                        <p class="font-bold text-xs uppercase text-green-600">Мы находимся здесь</p>
+                        <p class="text-sm font-bold">ул. 10 лет Октября, 1-2</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 border-t border-gray-100 bg-white">
+        <div class="container mx-auto text-center">
+            <div class="flex flex-wrap justify-center gap-3 mb-3">
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:bg-green-500 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-viber"></i></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:bg-sky-500 hover:text-white transition"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div class="font-black uppercase text-sm text-gray-900">ООО «БелВторПереработка»</div>
+            <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">© 2026 Все права защищены</div>
+        </div>
+    </footer>
+</body>
+</html>
